@@ -16,7 +16,7 @@ Using it is extremely simple. On any instance of the four data types, call the '
 //only one line in this case and tokens.length == 5 
 }
 ```
-```
+```groovy
 new File("iso3166Countries.csv").eachCsvLine { tokens -> 
 new Country(tokens0, //ISO 3166 country name tokens1 (+)).save() //ISO 3166 2 letter character code 
 }
