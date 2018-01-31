@@ -19,9 +19,9 @@ Configuration
 
 If you need to specify how the parsing should occur, you can construct your own csv reader with a map of configuration options and call the 'eachLine' method on the constructed reader:
 
-anInputStream.toCsvReader(['charset':'UTF-8' (+)).eachLine { tokens -> … }
+`anInputStream.toCsvReader(['charset':'UTF-8' (+)).eachLine { tokens -> … }`
 
-The supported config options:
+### The supported config options:
 
 '* separatorChar': the character to use as the delimiter to separate the tokens. Defaults to the comma: ','
 
@@ -40,30 +40,33 @@ The supported config options:
 ## Installation
 Add dependency to your build.gradle for Grails 3.x:
 
-`repositories {`
-  `...`
-  `maven { url "http://dl.bintray.com/sachinverma/plugins" }`
-`}`
+`repositories {
+  ...
+  maven { url "http://dl.bintray.com/sachinverma/plugins" }
+}`
 
-`dependencies {`
-    `compile 'org.grails.plugins:grails-csv:1.0.1'`
-`}`
-Usage
+`dependencies {
+    compile 'org.grails.plugins:grails-csv:1.0.1'
+}`
+
+### Usage
 Using it is extremely simple. On any instance of the four data types, call the 'eachCsvLine' method with a closure accepting the tokens (a String array) for each parsed line:
 
-"hello, world, how, are, you".eachCsvLine { tokens ->
+`"hello, world, how, are, you".eachCsvLine { tokens ->
            //only one line in this case and tokens.length == 5
-       }
-new File("iso3166Countries.csv").eachCsvLine { tokens ->
+       }`
+
+`new File("iso3166Countries.csv").eachCsvLine { tokens ->
            new Country(tokens[0],        //ISO 3166 country name
                        tokens[1]).save() //ISO 3166 2 letter character code
-       }
-Configuration
+       }`
+
+### Configuration
 By default, you don't need to configure anything. However, if you need to specify exactly how the parsing should occur, you can construct your own csv reader with a map of configuration options and call the 'eachLine' method on the constructed reader:
 
-anInputStream.toCsvReader(['charset':'UTF-8']).eachLine { tokens ->
+`anInputStream.toCsvReader(['charset':'UTF-8']).eachLine { tokens ->
     …
-}
+}`
 List of maps using the CSVMapReader
 A CSVMapReader class is also added for getting a list of maps from a CSV file. It has 2 constructors and an empty one File, Reader and String also have the toCsvMapReader() added to them
 
