@@ -41,8 +41,11 @@ If you need to specify how the parsing should occur, you can construct your own 
 Add dependency to your build.gradle for Grails 3.x:
 
 `repositories {`
-  `...`
+  
+`...`
+
   `maven { url "http://dl.bintray.com/sachinverma/plugins" }`
+
 `}`
 
 `dependencies {
