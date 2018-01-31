@@ -11,15 +11,20 @@ The Grails CSV Plugin allows you to easily parse and consume CSV data from a num
 
 Using it is extremely simple. On any instance of the four data types, call the 'eachCvsLine' method with a closure accepting the tokens (a String array) for each parsed line:
 
-``"hello, world, how, are, you".eachCsvLine { tokens -> //only one line in this case and tokens.length == 5 }``
-
-`new File("iso3166Countries.csv").eachCsvLine { tokens -> new Country(tokens0, //ISO 3166 country name tokens1 (+)).save() //ISO 3166 2 letter character code }`
+```
+"hello, world, how, are, you".eachCsvLine { tokens -> //only one line in this case and tokens.length == 5 }
+```
+```
+new File("iso3166Countries.csv").eachCsvLine { tokens -> new Country(tokens0, //ISO 3166 country name tokens1 (+)).save() //ISO 3166 2 letter character code }
+```
 
 Configuration
 
 If you need to specify how the parsing should occur, you can construct your own csv reader with a map of configuration options and call the 'eachLine' method on the constructed reader:
 
-`anInputStream.toCsvReader(['charset':'UTF-8' (+)).eachLine { tokens -> … }`
+```
+anInputStream.toCsvReader(['charset':'UTF-8' (+)).eachLine { tokens -> … }
+```
 
 ### The supported config options:
 
@@ -54,22 +59,29 @@ dependencies {
 ### Usage
 Using it is extremely simple. On any instance of the four data types, call the 'eachCsvLine' method with a closure accepting the tokens (a String array) for each parsed line:
 
-`"hello, world, how, are, you".eachCsvLine { tokens ->
+```
+"hello, world, how, are, you".eachCsvLine { tokens ->
            //only one line in this case and tokens.length == 5
-       }`
+       }
+```
 
-`new File("iso3166Countries.csv").eachCsvLine { tokens ->
+```
+new File("iso3166Countries.csv").eachCsvLine { tokens ->
            new Country(tokens[0],        //ISO 3166 country name
                        tokens[1]).save() //ISO 3166 2 letter character code
-       }`
+       }
+```
 
 ### Configuration
 By default, you don't need to configure anything. However, if you need to specify exactly how the parsing should occur, you can construct your own csv reader with a map of configuration options and call the 'eachLine' method on the constructed reader:
 
-`anInputStream.toCsvReader(['charset':'UTF-8']).eachLine { tokens ->
+```
+anInputStream.toCsvReader(['charset':'UTF-8']).eachLine { tokens ->
     …
-}`
-List of maps using the CSVMapReader
+}
+```
+
+**List of maps using the CSVMapReader**
 A CSVMapReader class is also added for getting a list of maps from a CSV file. It has 2 constructors and an empty one File, Reader and String also have the toCsvMapReader() added to them
 
 CSVMapReader(Reader reader) uses the default settings from OpenCSV
@@ -80,12 +92,15 @@ If you are using a file or stream don't forget to call close when you are done o
 
 code examples
 
+```
 import grails.plugins.csv.CSVMapReader
  …
   //assumes the first line of the file has the field names
   new CSVMapReader(reader).each { map ->
      new Country(map).save() //assumes the keys match the Country properties
   }
+```
+```
 def sample = '''col1|col2|col3
 "val1"|val2|"val3"
 "10"|20|"30,3"
@@ -103,9 +118,11 @@ def csvMapReader = new CSVMapReader(new StringReader(sample),settings )
 csvMapReader.fieldKeys = ['gogo','gadget','csv'] //if you set this then first row in CSV is considered real data
 def listomaps = new csvMapReader.toList() //<- alternate for a list of maps
 assert  [gogo:'val1',gadget:'val2',csv:'val3']  == listomaps[1]
-Readinging into a batched list by setting batchSize
+```
+**Reading into a batched list by setting batchSize**
 If this is >0 then on each iteration, instead of a map, will return a list of maps of this batchSize and returnAll or toList will return a list of lists(batches) of maps based on the batchSize For example: this is usefull if you have a million rows in the CSV and want each iteration to return a list(batch) of 50 rows(maps) at a time so you can process inserts into the db in batches of 50.
 
+```
 def reader = new File("resources/${csvFile?:name}.csv").toCsvMapReader([batchSize:50])
    reader.each{ batchList ->
       City.withTransaction{
@@ -115,9 +132,13 @@ def reader = new File("resources/${csvFile?:name}.csv").toCsvMapReader([batchSiz
          cleanUpGorm()
       } //end transaction
    }
-CVSWriter Builder
+```
+
+### CVSWriter Builder
+
 Writes CSV content to a given writer, using a definition DSL. This class is NOT threadsafe. Examples:
 
+```
 def sw = new StringWriter()
    def b = new CSVWriter(sw, {
       col1 { it.val1 }
@@ -128,4 +149,5 @@ def sw = new StringWriter()
 assert b.writer.toString() == '''"col1","foo"
 "a","b"
 "c","d"'''
+```
 Source: [https://grails.org/plugin/csv?skipRedirect=true]
