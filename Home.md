@@ -40,15 +40,15 @@ If you need to specify how the parsing should occur, you can construct your own 
 ## Installation
 Add dependency to your build.gradle for Grails 3.x:
 
-```java
+```
 repositories {
   ...
   maven { url "http://dl.bintray.com/sachinverma/plugins" }
-}```
+}
 
-`dependencies {
+dependencies {
     compile 'org.grails.plugins:grails-csv:1.0.1'
-}`
+} ```
 
 ### Usage
 Using it is extremely simple. On any instance of the four data types, call the 'eachCsvLine' method with a closure accepting the tokens (a String array) for each parsed line:
