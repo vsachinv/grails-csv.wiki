@@ -40,10 +40,11 @@ If you need to specify how the parsing should occur, you can construct your own 
 ## Installation
 Add dependency to your build.gradle for Grails 3.x:
 
-``repositories {
+```java
+repositories {
   ...
   maven { url "http://dl.bintray.com/sachinverma/plugins" }
-}``
+}```
 
 `dependencies {
     compile 'org.grails.plugins:grails-csv:1.0.1'
