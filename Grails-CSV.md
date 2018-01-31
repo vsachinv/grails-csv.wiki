@@ -13,13 +13,14 @@ Using it is extremely simple. On any instance of the four data types, call the '
 
 ```groovy
 "hello, world, how, are, you".eachCsvLine { tokens -> 
-//only one line in this case and tokens.length == 5 
+  //only one line in this case and tokens.length == 5 
 }
 ```
 ```groovy
-new File("iso3166Countries.csv").eachCsvLine { tokens -> 
-new Country(tokens0, //ISO 3166 country name tokens1 (+)).save() //ISO 3166 2 letter character code 
-}
+new File("iso3166Countries.csv").eachCsvLine { tokens ->
+           new Country(tokens[0],        //ISO 3166 country name
+                       tokens[1]).save() //ISO 3166 2 letter character code
+       }
 ```
 
 Configuration
@@ -60,22 +61,6 @@ repositories {
 dependencies {
     compile 'org.grails.plugins:grails-csv:1.0.1'
 } 
-```
-
-### Usage
-Using it is extremely simple. On any instance of the four data types, call the 'eachCsvLine' method with a closure accepting the tokens (a String array) for each parsed line:
-
-```groovy
-"hello, world, how, are, you".eachCsvLine { tokens ->
-           //only one line in this case and tokens.length == 5
-       }
-```
-
-```groovy
-new File("iso3166Countries.csv").eachCsvLine { tokens ->
-           new Country(tokens[0],        //ISO 3166 country name
-                       tokens[1]).save() //ISO 3166 2 letter character code
-       }
 ```
 
 ### Configuration
