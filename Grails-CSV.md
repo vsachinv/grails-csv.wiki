@@ -90,7 +90,7 @@ CSVMapReader is iterable so all the groovy collection goodness can be used on it
 
 If you are using a file or stream don't forget to call close when you are done on the csvMapReader so it cleans up the resources.
 
-code examples
+**code examples**
 
 ```
 import grails.plugins.csv.CSVMapReader
@@ -150,4 +150,4 @@ assert b.writer.toString() == '''"col1","foo"
 "a","b"
 "c","d"'''
 ```
-Source: [https://grails.org/plugin/csv?skipRedirect=true]
+Source: [[https://grails.org/plugin/csv?skipRedirect=true](https://grails.org/plugin/csv?skipRedirect=true)]
