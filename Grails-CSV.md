@@ -23,16 +23,6 @@ new File("iso3166Countries.csv").eachCsvLine { tokens ->
        }
 ```
 
-Configuration
-
-If you need to specify how the parsing should occur, you can construct your own csv reader with a map of configuration options and call the 'eachLine' method on the constructed reader:
-
-```groovy
-anInputStream.toCsvReader(['charset':'UTF-8' (+)).eachLine { tokens -> 
-… 
-}
-```
-
 ### The supported config options:
 
 '* separatorChar': the character to use as the delimiter to separate the tokens. Defaults to the comma: ','
