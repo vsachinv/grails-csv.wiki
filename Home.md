@@ -11,7 +11,7 @@ The Grails CSV Plugin allows you to easily parse and consume CSV data from a num
 
 Using it is extremely simple. On any instance of the four data types, call the 'eachCvsLine' method with a closure accepting the tokens (a String array) for each parsed line:
 
-"hello, world, how, are, you".eachCsvLine { tokens -> //only one line in this case and tokens.length == 5 }
+``"hello, world, how, are, you".eachCsvLine { tokens -> //only one line in this case and tokens.length == 5 }``
 
 new File("iso3166Countries.csv").eachCsvLine { tokens -> new Country(tokens0, //ISO 3166 country name tokens1 (+)).save() //ISO 3166 2 letter character code }
 
